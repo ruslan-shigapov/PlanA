@@ -2,7 +2,7 @@
 //  PlanAApp.swift
 //  PlanA
 //
-//  Created by Ruslan Shigapov on 02.12.2026.
+//  Created by Ruslan Shigapov on 04.12.2026.
 //
 
 import SwiftUI
@@ -12,7 +12,9 @@ import SwiftData
 struct PlanAApp: App {
     
     var sharedModelContainer: ModelContainer = {
-        let schema = Schema([Item.self,])
+        let schema = Schema([
+            Item.self,
+        ])
         let modelConfiguration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: false)

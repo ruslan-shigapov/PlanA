@@ -2,7 +2,7 @@
 //  ContentView.swift
 //  PlanA
 //
-//  Created by Ruslan Shigapov on 02.12.2026.
+//  Created by Ruslan Shigapov on 04.12.2026.
 //
 
 import SwiftUI
