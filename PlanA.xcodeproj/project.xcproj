@@ -30,7 +30,33 @@
               "kind": "group",
               "path": "Models",
               "children": [
-                { "path": "Item.swift", "target-membership": [ "PlanA/compile-sources" ] },
+                { "path": "Goal.swift", "target-membership": [ "PlanA/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Enums",
+              "children": [
+                { "path": "LifeAreas.swift", "target-membership": [ "PlanA/compile-sources" ] },
+              ],
+            },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Features",
+          "children": [
+            {
+              "kind": "group",
+              "path": "LifeAreas",
+              "children": [
+                {
+                  "kind": "group",
+                  "path": "Components",
+                  "children": [
+                    { "path": "LifeAreaProgressRow.swift", "target-membership": [ "PlanA/compile-sources" ] },
+                  ],
+                },
+                { "path": "LifeAreasView.swift", "target-membership": [ "PlanA/compile-sources" ] },
+                { "path": "LifeAreaDetailView.swift", "target-membership": [ "PlanA/compile-sources" ] },
               ],
             },
           ],
