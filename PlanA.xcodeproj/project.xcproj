@@ -37,6 +37,7 @@
               "path": "Enums",
               "children": [
                 { "path": "LifeAreas.swift", "target-membership": [ "PlanA/compile-sources" ] },
+                { "path": "PlanningItems.swift", "target-membership": [ "PlanA/compile-sources" ] },
               ],
             },
           ],
@@ -53,10 +54,12 @@
                   "path": "Components",
                   "children": [
                     { "path": "LifeAreaProgressRow.swift", "target-membership": [ "PlanA/compile-sources" ] },
+                    { "path": "PlanningItemMenu.swift", "target-membership": [ "PlanA/compile-sources" ] },
                   ],
                 },
                 { "path": "LifeAreasView.swift", "target-membership": [ "PlanA/compile-sources" ] },
                 { "path": "LifeAreaDetailView.swift", "target-membership": [ "PlanA/compile-sources" ] },
+                { "path": "GoalDetailView.swift", "target-membership": [ "PlanA/compile-sources" ] },
               ],
             },
           ],

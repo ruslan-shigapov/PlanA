@@ -14,6 +14,7 @@ struct ContentView: View {
             Tab("Система", systemImage: "square.grid.2x2") {
                 NavigationStack {
                     LifeAreasView()
+                        .navigationTitle("Сферы жизни")
                 }
             }
             Tab("Сегодня", systemImage: "calendar") {
@@ -23,15 +24,17 @@ struct ContentView: View {
                         systemImage: "calendar",
                         description: Text("Скоро здесь появится план дня")
                     )
+                    .navigationTitle("Сегодня")
                 }
             }
             Tab("Входящие", systemImage: "tray") {
                 NavigationStack {
                     ContentUnavailableView(
-                        "Входящие",
+                        "Ящик для сортировки",
                         systemImage: "tray",
                         description: Text("Здесь будут неразобранные задачи")
                     )
+                    .navigationTitle("Входящие")
                 }
             }
         }

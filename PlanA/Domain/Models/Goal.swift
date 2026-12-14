@@ -11,14 +11,13 @@ import SwiftData
 @Model
 final class Goal {
     
-    var id: UUID = UUID()
-    var title: String
-    var lifeArea: LifeAreas
-    var sortOrder: Int
+    var title = ""
+    var lifeAreaKey = ""
+    var sortOrder = 0
     
-    init(title: String, lifeArea: LifeAreas, sortOrder: Int) {
+    init(title: String, lifeAreaKey: String, sortOrder: Int) {
         self.title = title
-        self.lifeArea = lifeArea
+        self.lifeAreaKey = lifeAreaKey
         self.sortOrder = sortOrder
     }
 }

@@ -6,34 +6,34 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct LifeAreasView: View {
     
-    // TODO: тут свойство, которое из базы раскидывает по сферам данные
+    @Query private var goals: [Goal] // TODO: фильтровать по сферам
     
     var body: some View {
         ScrollView {
-            ForEach(LifeAreas.allCases) { area in
-                NavigationLink {
-                    LifeAreaDetailView(lifeArea: area)
-                } label: {
-                    LifeAreaProgressRow(
-                        color: area.color,
-                        progress: calculateProgress(),
-                        title: area.rawValue,
-                        iconName: area.iconName)
+            VStack(spacing: 12) {
+                ForEach(LifeAreas.allCases) { area in
+                    NavigationLink {
+                        LifeAreaDetailView(lifeArea: area)
+                    } label: {
+                        LifeAreaProgressRow(
+                            color: area.color,
+                            progress: 0.75, // TODO: расчитывать прогресс
+                            title: area.rawValue,
+                            iconName: area.iconName)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
             .padding()
         }
-        .navigationTitle("Сферы жизни")
     }
-    
-    // TODO: докрутить метод, когда можно будет создавать цели
-    private func calculateProgress() -> Double { 0.75 }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(for: Goal.self, inMemory: true)
 }

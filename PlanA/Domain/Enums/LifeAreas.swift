@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum LifeAreas: String, CaseIterable, Identifiable, Codable {
+enum LifeAreas: String, CaseIterable, Identifiable {
     
     case bio = "Биологическая"
     case psycho = "Психологическая"

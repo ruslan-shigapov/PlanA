@@ -14,23 +14,28 @@ struct LifeAreaProgressRow: View {
     let title: String
     let iconName: String
     
+    private var normalizedProgress: Double {
+        min(max(progress, 0), 1)
+    }
+    
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(Color.black.opacity(0.1))
+                    .fill(Color.secondary.opacity(0.1))
                 Capsule()
                     .fill(color)
-                    .frame(width: calculateWidth(for: geometry))
+                    .frame(width: geometry.size.width * normalizedProgress)
                 LabeledContent {
-                    Text("\(Int(progress * 100))%")
+                    Text("\(Int(normalizedProgress * 100))%")
                         .monospacedDigit()
                 } label: {
                     Label {
                         Text(title)
+                            .font(.system(size: 17))
                     } icon: {
                         Image(systemName: iconName)
-                            .font(.system(size: 20))
+                            .font(.system(size: 22))
                             .imageScale(.large)
                     }
                     .fontWeight(.medium)
@@ -39,9 +44,5 @@ struct LifeAreaProgressRow: View {
             }
         }
         .frame(height: 80)
-    }
-    
-    private func calculateWidth(for geometry: GeometryProxy) -> Double {
-        geometry.size.width * min(max(progress, 0), 1)
     }
 }

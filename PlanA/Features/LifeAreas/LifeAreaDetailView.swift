@@ -11,18 +11,34 @@ struct LifeAreaDetailView: View {
     
     let lifeArea: LifeAreas
     
+    @State private var selectedPlanningItem: PlanningItems?
+    
     var body: some View {
-        VStack(spacing: 20) {
-            Text("Salam!")
-                .foregroundStyle(lifeArea.color)
-            Button("Add Goal") {
-                
+        ContentUnavailableView(
+            "Здесь пока пусто",
+            systemImage: lifeArea.iconName,
+            description: Text("Коснитесь кнопки с плюсом, чтобы добавить цель, проект или задачу")
+        )
+        .navigationTitle(lifeArea.rawValue)
+        .toolbar {
+            ToolbarItem {
+                PlanningItemMenu(selectedItem: $selectedPlanningItem)
             }
         }
-        .navigationTitle(lifeArea.rawValue)
+        .sheet(item: $selectedPlanningItem) { item in
+            NavigationStack {
+                switch item {
+                case .goal: GoalDetailView(lifeArea: lifeArea)
+                case .project: EmptyView()
+                case .task: EmptyView()
+                }
+            }
+        }
     }
 }
 
 #Preview {
-    LifeAreaDetailView(lifeArea: .bio)
+    NavigationStack {
+        LifeAreaDetailView(lifeArea: .bio)
+    }
 }
